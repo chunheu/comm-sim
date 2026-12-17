@@ -1,0 +1,65 @@
+\documentclass[UTF8,10pt,a4paper]{ctexart}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+
+\title{BPSK 在 AWGN 信道下的误码率仿真}
+\author{chunheu \\ 电子信息专业硕士研究生}
+\date{2026 年 12 月 17 日}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{系统模型}
+考虑实基带 BPSK 系统，接收信号为
+\begin{equation}
+  r[n] = s[n] + w[n],\qquad s[n]\in\{+\sqrt{E_b},-\sqrt{E_b}\},\quad w[n]\sim\mathcal{N}(0,N_0/2),
+  \label{eq:model}
+\end{equation}
+其中符号能量 $E_b=1$，噪声标准差 $\sigma=\sqrt{N_0/2}=\sqrt{1/(2\gamma_b)}$，$\gamma_b=E_b/N_0$ 为比特信噪比。硬判决规则为 $\hat{b}[n]=\mathbb{I}(r[n]>0)$。
+
+AWGN 信道下 BPSK 的理论误码率为
+\begin{equation}
+  P_b = Q\!\left(\sqrt{2\gamma_b}\right)=\frac{1}{2}\operatorname{erfc}\!\left(\sqrt{\gamma_b}\right).
+  \label{eq:ber}
+\end{equation}
+
+\section{仿真设置}
+仿真参数如表~\ref{tab:param} 所示，每个信噪比点独立发送 $10^6$ 个随机比特。
+
+\begin{table}[H]
+  \centering
+  \caption{BPSK-AWGN 仿真参数}
+  \label{tab:param}
+  \begin{tabular}{llc}
+    \toprule
+    参数 & 符号 & 取值 \\
+    \midrule
+    每信噪比比特数 & $N$ & $10^{6}$ \\
+    比特信噪比范围 & $E_b/N_0$ & $0\sim 8$ dB，步长 1 dB \\
+    调制方式 & -- & BPSK \\
+    信道 & -- & AWGN \\
+    判决方式 & -- & 硬判决 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{结果与分析}
+图~\ref{fig:ber} 给出误码率随 $E_b/N_0$ 的变化。仿真点与式~\eqref{eq:ber} 的理论曲线在全范围内重合：$E_b/N_0=0$ dB 处仿真值与理论值均在 $0.079$ 附近，$8$ dB 处降至 $10^{-4}$ 量级。两者吻合说明噪声标准差、判决门限与误码统计的实现均正确。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{../sim/ber.pdf}
+  \caption{BPSK 在 AWGN 信道下的误码率：仿真与理论对比}
+  \label{fig:ber}
+\end{figure}
+
+\section{结论}
+本文用 MATLAB 实现了 BPSK 经 AWGN 信道的链路级仿真，仿真误码率与理论公式
+$P_b=Q(\sqrt{2E_b/N_0})$ 一致，验证了仿真平台的正确性，可作为后续多径信道与 OFDM 仿真的基础。
+
+\end{document}
