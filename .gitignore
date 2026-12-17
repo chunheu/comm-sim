@@ -17,3 +17,9 @@ data/*
 *.tmp
 .DS_Store
 Thumbs.db
+
+# LaTeX 中间文件
+*.aux
+*.out
+*.toc
+*.synctex.gz
