@@ -1,0 +1,19 @@
+# MATLAB
+*.asv
+*.mex*
+*.fig
+*.mat
+slprj/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# data
+data/*
+!data/.gitkeep
+# misc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
